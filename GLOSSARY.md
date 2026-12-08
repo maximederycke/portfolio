@@ -9,7 +9,7 @@ Premier échange, offert, de 30 minutes, au téléphone ou sur place.
 _À éviter_ : appel découverte, premier échange
 
 **Étude de projet** :
-Prestation payante et facultative, proposée après le Rendez-vous de découverte quand le besoin est encore flou : visite, cahier des charges, maquette ou schéma ; elle débouche sur la Proposition. Son livrable appartient au client.
+Prestation payante et facultative, proposée après le Rendez-vous de découverte quand le besoin est encore flou : visite, cahier des charges, maquette des écrans clés ou schéma ; elle débouche sur la Proposition. Son livrable appartient au client.
 _À éviter_ : audit, diagnostic, avant-projet
 
 **Proposition** :
