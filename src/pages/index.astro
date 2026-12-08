@@ -5,7 +5,7 @@ import ArrowLink from '../components/ArrowLink.astro'
 import ContactCard from '../components/ContactCard.astro'
 import FieldToOffice from '../components/FieldToOffice.astro'
 import NeedSketch from '../components/NeedSketch.astro'
-import { PRICES, VAT_NOTICE, eur } from '../lib/prices'
+import { PRICES, PRICE_NOTICE, eur } from '../lib/prices'
 import { display, h2 } from '../lib/typography'
 
 // L'accueil parle au dirigeant de PME : son problème, son territoire, le prix, le déroulé, une preuve.
@@ -192,12 +192,13 @@ const primaryButton =
               <p class="shrink-0 sm:text-right">
                 <span class="block font-mono text-xs text-zinc-400">à partir de</span>
                 <span class="text-4xl font-semibold tracking-tight whitespace-nowrap tabular-nums text-white sm:text-5xl">{price}</span>
+                <span class="text-sm text-zinc-300">&nbsp;HT</span>
               </p>
             </li>
           ))}
         </ul>
         <p class="border-t border-white/10 pt-4 font-mono text-xs text-zinc-400">
-          Prix en euros. {VAT_NOTICE}.
+          {PRICE_NOTICE}
         </p>
       </div>
     </section>
@@ -247,7 +248,7 @@ const primaryButton =
       {/* L'Étude est facultative : hors de la frise, elle n'en est pas une étape */}
       <p class="mt-10 max-w-xl text-sm leading-relaxed text-pretty text-zinc-600 lg:mt-12">
         Besoin encore flou&nbsp;? Une Étude de projet peut précéder la proposition : je viens voir
-        le terrain, j'écris le cahier des charges et je vous montre une maquette.
+        le terrain, j'écris le cahier des charges et je vous montre une maquette des écrans clés.
       </p>
     </section>
 
