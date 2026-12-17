@@ -11,9 +11,10 @@ import { h3, body, bullet, inlineLink } from '../lib/typography'
   description="Comment maximederycke.dev traite vos données : aucune mesure d'audience, échanges par e-mail et vos droits."
 >
   <Page>
-
     <PageIntro title="Politique de confidentialité">
-      <p slot="after" class="mt-4 font-mono text-xs text-zinc-500">Dernière mise à jour : novembre 2026</p>
+      <p slot="after" class="mt-4 font-mono text-xs text-zinc-500">
+        Dernière mise à jour : novembre 2026
+      </p>
     </PageIntro>
 
     <Section title="Qui est responsable de vos données ?">
@@ -26,7 +27,6 @@ import { h3, body, bullet, inlineLink } from '../lib/typography'
 
     <Section title="Ce que ce site collecte, et pourquoi">
       <div class="flex flex-col gap-8">
-
         <div>
           <h3 class:list={[h3, 'mb-3']}>Mesure d'audience</h3>
           <p class={body}>
@@ -38,9 +38,9 @@ import { h3, body, bullet, inlineLink } from '../lib/typography'
           <h3 class:list={[h3, 'mb-3']}>Échanges par e-mail et formulaire de contact</h3>
           <div class:list={[body, 'space-y-3']}>
             <p>
-              Quand vous m'écrivez, je reçois votre nom, votre adresse e-mail, votre message et
-              les informations que vous choisissez de me donner (entreprise, téléphone, projet).
-              Je les utilise pour vous répondre et, le cas échéant, préparer une proposition.
+              Quand vous m'écrivez, je reçois votre nom, votre adresse e-mail, votre message et les
+              informations que vous choisissez de me donner (entreprise, téléphone, projet). Je les
+              utilise pour vous répondre et, le cas échéant, préparer une proposition.
             </p>
             <ul class="flex flex-col gap-2">
               <li class="flex items-start gap-3">
@@ -61,7 +61,6 @@ import { h3, body, bullet, inlineLink } from '../lib/typography'
             </ul>
           </div>
         </div>
-
       </div>
     </Section>
 
@@ -75,8 +74,8 @@ import { h3, body, bullet, inlineLink } from '../lib/typography'
           <li class="flex items-start gap-3">
             <span aria-hidden="true" class={bullet}></span>
             <span>
-              Scaleway SAS (France) : hébergement du site et des statistiques, envoi des e-mails
-              du formulaire de contact ;
+              Scaleway SAS (France) : hébergement du site et des statistiques, envoi des e-mails du
+              formulaire de contact ;
             </span>
           </li>
           <li class="flex items-start gap-3">
@@ -87,8 +86,8 @@ import { h3, body, bullet, inlineLink } from '../lib/typography'
             <span aria-hidden="true" class={bullet}></span>
             <span>
               Cloudflare, Inc. : acheminement du trafic du site. Cette société américaine peut
-              traiter votre adresse IP aux États-Unis ; ce transfert est encadré par le
-              Data Privacy Framework UE–États-Unis.
+              traiter votre adresse IP aux États-Unis ; ce transfert est encadré par le Data Privacy
+              Framework UE–États-Unis.
             </span>
           </li>
         </ul>
@@ -96,9 +95,7 @@ import { h3, body, bullet, inlineLink } from '../lib/typography'
     </Section>
 
     <Section title="Cookies">
-      <p class={body}>
-        Ce site ne dépose aucun cookie de mesure d'audience ni de publicité.
-      </p>
+      <p class={body}>Ce site ne dépose aucun cookie de mesure d'audience ni de publicité.</p>
     </Section>
 
     <Section title="Vos droits">
@@ -106,16 +103,22 @@ import { h3, body, bullet, inlineLink } from '../lib/typography'
         <p>
           Vous pouvez demander l'accès à vos données, leur rectification, leur effacement, la
           limitation de leur traitement, leur portabilité, ou vous opposer à leur traitement.
-          Écrivez à <a href="mailto:maxime@mdigitalstudio.fr" class={inlineLink}>maxime@mdigitalstudio.fr</a> ;
-          je réponds sous un mois.
+          Écrivez à
+          <a href="mailto:maxime@mdigitalstudio.fr" class={inlineLink}>maxime@mdigitalstudio.fr</a>
+          ; je réponds sous un mois.
         </p>
         <p>
-          Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une
-          réclamation à la CNIL
-          (<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer" class={inlineLink}>www.cnil.fr</a>).
+          Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation
+          à la CNIL
+          (<a
+            href="https://www.cnil.fr"
+            target="_blank"
+            rel="noopener noreferrer"
+            class={inlineLink}
+            >www.cnil.fr</a
+          >).
         </p>
       </div>
     </Section>
-
   </Page>
 </BaseLayout>

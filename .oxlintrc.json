@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "oxc", "react", "jsx-a11y", "import"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "rules": {
+    // Rangées en « pedantic » par oxlint, mais trop utiles pour s'en passer
+    "react/rules-of-hooks": "error",
+    "typescript/no-misused-promises": "error",
+    // Nouveau runtime JSX (React 17+) : React n'a plus à être importé
+    "react/react-in-jsx-scope": "off",
+    // Les feuilles de style s'importent pour leur effet de bord
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
+    // `_hp` est le nom du champ piège à robots, partagé avec le formulaire
+    "no-underscore-dangle": ["error", { "allow": ["_hp"] }],
+    // Signale aussi `Object.keys(x) as (keyof typeof x)[]`, idiome sûr utilisé dans l'API
+    "typescript/no-unsafe-type-assertion": "off"
+  },
+  "options": {
+    "typeAware": true,
+    "denyWarnings": true,
+    "reportUnusedDisableDirectives": "error"
+  },
+  "ignorePatterns": ["dist/", "api/dist/", ".astro/"]
+}

@@ -9,6 +9,31 @@ permissions:
   contents: read
 
 jobs:
+  # oxfmt et oxlint sont installés à la racine et couvrent aussi api/
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - uses: pnpm/action-setup@v6
+
+      - run: pnpm install --frozen-lockfile
+
+      # Le lint typé lit les types de l'API (@types/node) : ses dépendances doivent être installées
+      - run: pnpm install --frozen-lockfile
+        working-directory: api
+
+      - name: Format
+        run: pnpm run format:check
+
+      - name: Lint
+        run: pnpm run lint
+
   frontend:
     runs-on: ubuntu-24.04
     timeout-minutes: 10

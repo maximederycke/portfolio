@@ -63,7 +63,8 @@ export const handle = async (event: FnEvent): Promise<FnResponse> => {
 
   // Rate limit
   const ip = event.headers['x-forwarded-for']?.split(',')[0].trim() ?? ''
-  if (!checkRate(ip)) return reply(429, { error: 'Trop de demandes. Réessayez dans une heure.' }, origin)
+  if (!checkRate(ip))
+    return reply(429, { error: 'Trop de demandes. Réessayez dans une heure.' }, origin)
 
   const request: ContactRequest = {
     problem: text(body.problem),

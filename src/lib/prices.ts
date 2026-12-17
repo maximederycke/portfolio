@@ -12,7 +12,8 @@ export const PRICES = {
 } as const
 
 // Le HT est affiché pour les clients professionnels ; la franchise rend ce montant définitif
-export const PRICE_NOTICE = 'Prix HT. TVA non applicable, art. 293 B du CGI : le montant affiché est le montant facturé.'
+export const PRICE_NOTICE =
+  'Prix HT. TVA non applicable, art. 293 B du CGI : le montant affiché est le montant facturé.'
 
 // « 1 200 € », avec l'espace insécable fine du format français
 const formatter = new Intl.NumberFormat('fr-FR', {
