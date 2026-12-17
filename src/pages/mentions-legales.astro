@@ -15,21 +15,27 @@ const phone = import.meta.env.LEGAL_PHONE || '[TÉLÉPHONE]'
   description="Mentions légales de maximederycke.dev : éditeur, hébergement et propriété intellectuelle."
 >
   <Page>
-
     <PageIntro title="Mentions légales">
-      <p slot="after" class="mt-4 font-mono text-xs text-zinc-500">Dernière mise à jour : novembre 2026</p>
+      <p slot="after" class="mt-4 font-mono text-xs text-zinc-500">
+        Dernière mise à jour : novembre 2026
+      </p>
     </PageIntro>
 
     <Section title="Éditeur du site">
       <div class:list={[body, 'space-y-4']}>
         <p>
-          Le site maximederycke.dev est édité par Maxime Derycke, entrepreneur individuel (EI),
-          sous le nom commercial M Digital Studio.
+          Le site maximederycke.dev est édité par Maxime Derycke, entrepreneur individuel (EI), sous
+          le nom commercial M Digital Studio.
         </p>
         <ul class="flex flex-col gap-2">
           <li>Adresse : {address}</li>
           <li>Téléphone : {phone}</li>
-          <li>E-mail : <a href="mailto:maxime@mdigitalstudio.fr" class={inlineLink}>maxime@mdigitalstudio.fr</a></li>
+          <li>
+            E-mail :
+            <a href="mailto:maxime@mdigitalstudio.fr" class={inlineLink}
+              >maxime@mdigitalstudio.fr</a
+            >
+          </li>
           <li>SIRET : 103 286 845 00013</li>
         </ul>
       </div>
@@ -44,14 +50,22 @@ const phone = import.meta.env.LEGAL_PHONE || '[TÉLÉPHONE]'
         <li>Scaleway SAS</li>
         <li>8, rue de la Ville-l'Évêque, 75008 Paris, France</li>
         <li>Téléphone : 01 84 13 00 00</li>
-        <li><a href="https://www.scaleway.com" target="_blank" rel="noopener noreferrer" class={inlineLink}>www.scaleway.com</a></li>
+        <li>
+          <a
+            href="https://www.scaleway.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class={inlineLink}
+            >www.scaleway.com</a
+          >
+        </li>
       </ul>
     </Section>
 
     <Section title="Propriété intellectuelle">
       <p class={body}>
-        Les textes, visuels, logos et le code de ce site appartiennent à Maxime Derycke,
-        sauf mention contraire. Toute reproduction sans autorisation écrite est interdite.
+        Les textes, visuels, logos et le code de ce site appartiennent à Maxime Derycke, sauf
+        mention contraire. Toute reproduction sans autorisation écrite est interdite.
       </p>
       {/* Le jour où /projects présente des clients, ajouter : « Les marques et logos des clients présentés le sont avec leur accord. » */}
     </Section>
@@ -62,6 +76,5 @@ const phone = import.meta.env.LEGAL_PHONE || '[TÉLÉPHONE]'
         <a href="/confidentialite/" class={inlineLink}>politique de confidentialité</a>.
       </p>
     </Section>
-
   </Page>
 </BaseLayout>

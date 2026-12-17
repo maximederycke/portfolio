@@ -33,7 +33,11 @@ pnpm dev        # http://localhost:4321
 pnpm build      # Production build → ./dist/
 pnpm preview    # Prévisualisation du build
 pnpm check      # Vérification des types (astro check)
+pnpm format     # Formatage du site et de l'API (oxfmt)
+pnpm lint       # Lint du site et de l'API (oxlint)
 ```
+
+Dans WebStorm, le plugin [Oxc](https://plugins.jetbrains.com/plugin/27061-oxc) affiche les erreurs d'oxlint et formate avec oxfmt ; le formatage à l'enregistrement s'active dans *Settings → Tools → Actions on Save*.
 
 Prérequis : Node.js ≥ 22.12 (Node 24 recommandé, c'est la version de la CI frontend), pnpm 11+
 

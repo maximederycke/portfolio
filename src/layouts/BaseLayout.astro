@@ -34,7 +34,10 @@ const isContact = currentPath.startsWith('/contact/')
 // Partage (LinkedIn, Malt, messageries) : URL canonique + image carrée tirée du portrait
 const canonical = new URL(currentPath, Astro.site).href
 const ogImage = avatar
-  ? new URL((await getImage({ src: avatar, width: 1200, height: 1200, format: 'jpeg' })).src, Astro.site).href
+  ? new URL(
+      (await getImage({ src: avatar, width: 1200, height: 1200, format: 'jpeg' })).src,
+      Astro.site,
+    ).href
   : new URL('/apple-touch-icon.png', Astro.site).href
 ---
 
@@ -61,8 +64,7 @@ const ogImage = avatar
     <link rel="manifest" href="/manifest.json" />
     <title>{title}</title>
   </head>
-  <body class="bg-zinc-50 text-zinc-900 min-h-screen flex flex-col">
-
+  <body class="flex min-h-screen flex-col bg-zinc-50 text-zinc-900">
     <a
       href="#contenu"
       class="sr-only rounded-lg bg-white px-4 py-3 text-sm font-medium text-zinc-900 ring-1 ring-zinc-900/10 focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-30"
@@ -75,12 +77,20 @@ const ogImage = avatar
          même verticale que le contenu des pages (px-6, lg:px-8 dans la feuille).
          Sous lg, la page est blanche jusqu'au bord : un fondu blanc masque le texte qui
          défile au-dessus de la barre. */}
-    <header id="site-header" class="site-header group/header fixed inset-x-0 top-0 z-20 max-lg:bg-linear-to-b max-lg:from-white max-lg:from-40% max-lg:to-white/0">
+    <header
+      id="site-header"
+      class="site-header group/header fixed inset-x-0 top-0 z-20 max-lg:bg-linear-to-b max-lg:from-white max-lg:from-40% max-lg:to-white/0"
+    >
       <div class="mx-auto max-w-7xl px-3 pt-3 lg:px-12 lg:pt-4">
-        <div class="rounded-2xl bg-white/90 px-3 transition-colors duration-300 group-data-open/header:bg-white shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5 backdrop-blur-sm lg:px-4">
+        <div
+          class="rounded-2xl bg-white/90 px-3 shadow-lg ring-1 shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm transition-colors duration-300 group-data-open/header:bg-white lg:px-4"
+        >
           <div class="flex h-14 items-center gap-6">
-
-            <a href="/" aria-current={isHome ? 'page' : undefined} class="inline-flex min-h-11 items-center text-[0.9375rem] font-semibold tracking-tight whitespace-nowrap text-zinc-900">
+            <a
+              href="/"
+              aria-current={isHome ? 'page' : undefined}
+              class="inline-flex min-h-11 items-center text-[0.9375rem] font-semibold tracking-tight whitespace-nowrap text-zinc-900"
+            >
               Maxime Derycke
             </a>
 
@@ -89,20 +99,23 @@ const ogImage = avatar
               <ul class="flex text-sm font-medium">
                 {navLinks.map(({ href, label }) => {
                   const isActive = currentPath.startsWith(href)
-                  return (
-                    <li>
-                      <a
-                        href={href}
-                        aria-current={isActive ? 'page' : undefined}
-                        class:list={['relative inline-flex min-h-11 items-center px-3 whitespace-nowrap transition-colors duration-200', isActive ? 'text-teal-700' : 'text-zinc-600 hover:text-zinc-900']}
-                      >
-                        {label}
-                        {isActive && (
-                          <span class="nav-marker absolute inset-x-1 bottom-1.5 h-px bg-linear-to-r from-teal-500/0 via-teal-500/60 to-teal-500/0" />
-                        )}
-                      </a>
-                    </li>
-                  )
+                  return <li>
+                    <a
+                      href={href}
+                      aria-current={isActive ? 'page' : undefined}
+                      class:list={[
+                        'relative inline-flex min-h-11 items-center px-3 whitespace-nowrap transition-colors duration-200',
+                        isActive ? 'text-teal-700' : 'text-zinc-600 hover:text-zinc-900',
+                      ]}
+                    >
+                      {label}
+                      {isActive && (
+                        <span
+                          class="nav-marker absolute inset-x-1 bottom-1.5 h-px bg-linear-to-r from-teal-500/0 via-teal-500/60 to-teal-500/0"
+                        />
+                      )}
+                    </a>
+                  </li>
                 })}
               </ul>
             </nav>
@@ -112,11 +125,22 @@ const ogImage = avatar
               <a
                 href="/contact/"
                 aria-current={isContact ? 'page' : undefined}
-                class="group/cta relative hidden h-9 items-center gap-1.5 rounded-lg bg-zinc-900 pr-3 pl-3.5 text-sm font-medium whitespace-nowrap text-white transition-colors duration-200 before:absolute before:-inset-y-1 before:inset-x-0 hover:bg-zinc-700 active:translate-y-px sm:inline-flex"
+                class="group/cta relative hidden h-9 items-center gap-1.5 rounded-lg bg-zinc-900 pr-3 pl-3.5 text-sm font-medium whitespace-nowrap text-white transition-colors duration-200 before:absolute before:inset-x-0 before:-inset-y-1 hover:bg-zinc-700 active:translate-y-px sm:inline-flex"
               >
                 Prendre rendez-vous
-                <svg viewBox="0 0 16 16" aria-hidden="true" class="size-4 transition-transform duration-300 ease-out group-hover/cta:translate-x-0.5 motion-reduce:transition-none">
-                  <path d="M3.5 8h9M8.75 4.25 12.5 8l-3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <svg
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                  class="size-4 transition-transform duration-300 ease-out group-hover/cta:translate-x-0.5 motion-reduce:transition-none"
+                >
+                  <path
+                    d="M3.5 8h9M8.75 4.25 12.5 8l-3.75 3.75"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
                 </svg>
               </a>
 
@@ -129,12 +153,15 @@ const ogImage = avatar
                 class="-mr-1.5 inline-flex size-11 items-center justify-center rounded-lg text-zinc-800 transition-colors hover:bg-zinc-50 sm:hidden"
               >
                 <span aria-hidden="true" class="relative block h-3 w-[1.125rem]">
-                  <span class="absolute inset-x-0 top-0 h-[1.5px] rounded-full bg-current transition-transform duration-300 ease-out group-data-open/header:translate-y-[5.25px] group-data-open/header:rotate-45 motion-reduce:transition-none" />
-                  <span class="absolute inset-x-0 bottom-0 h-[1.5px] rounded-full bg-current transition-transform duration-300 ease-out group-data-open/header:-translate-y-[5.25px] group-data-open/header:-rotate-45 motion-reduce:transition-none" />
+                  <span
+                    class="absolute inset-x-0 top-0 h-[1.5px] rounded-full bg-current transition-transform duration-300 ease-out group-data-open/header:translate-y-[5.25px] group-data-open/header:rotate-45 motion-reduce:transition-none"
+                  />
+                  <span
+                    class="absolute inset-x-0 bottom-0 h-[1.5px] rounded-full bg-current transition-transform duration-300 ease-out group-data-open/header:-translate-y-[5.25px] group-data-open/header:-rotate-45 motion-reduce:transition-none"
+                  />
                 </span>
               </button>
             </div>
-
           </div>
 
           {/* Menu mobile : la barre s'agrandit vers le bas, elle reste visible au-dessus.
@@ -149,18 +176,21 @@ const ogImage = avatar
                 <ul class="text-base text-zinc-800">
                   {[{ href: '/', label: 'Accueil' }, ...navLinks].map(({ href, label }) => {
                     const isActive = href === '/' ? isHome : currentPath.startsWith(href)
-                    return (
-                      <li>
-                        <a
-                          href={href}
-                          aria-current={isActive ? 'page' : undefined}
-                          class:list={['flex min-h-12 items-center gap-2.5', isActive && 'font-semibold text-zinc-900']}
-                        >
-                          {isActive && <span aria-hidden="true" class="size-1.5 rounded-full bg-teal-500" />}
-                          {label}
-                        </a>
-                      </li>
-                    )
+                    return <li>
+                      <a
+                        href={href}
+                        aria-current={isActive ? 'page' : undefined}
+                        class:list={[
+                          'flex min-h-12 items-center gap-2.5',
+                          isActive && 'font-semibold text-zinc-900',
+                        ]}
+                      >
+                        {isActive && (
+                          <span aria-hidden="true" class="size-1.5 rounded-full bg-teal-500" />
+                        )}
+                        {label}
+                      </a>
+                    </li>
                   })}
                 </ul>
                 <a
@@ -170,7 +200,14 @@ const ogImage = avatar
                 >
                   Prendre rendez-vous
                   <svg viewBox="0 0 16 16" aria-hidden="true" class="size-4">
-                    <path d="M3.5 8h9M8.75 4.25 12.5 8l-3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path
+                      d="M3.5 8h9M8.75 4.25 12.5 8l-3.75 3.75"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
                   </svg>
                 </a>
               </nav>
@@ -194,23 +231,32 @@ const ogImage = avatar
 
         <footer class="border-t border-zinc-100 py-8">
           {/* Points de séparation en CSS, avec un texte alternatif vide pour ne pas être lus */}
-          <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-wrap items-center justify-between sm:justify-start text-xs font-mono text-zinc-500">
+          <div
+            class="mx-auto flex max-w-7xl flex-wrap items-center justify-between px-6 font-mono text-xs text-zinc-500 sm:justify-start lg:px-8"
+          >
             <p>© {new Date().getFullYear()} Maxime Derycke</p>
-            <nav aria-label="Pied de page" class="order-last w-full sm:order-none sm:w-auto sm:mr-auto sm:flex sm:items-center sm:before:content-['·'_/_''] sm:before:px-2 sm:before:text-zinc-400">
+            <nav
+              aria-label="Pied de page"
+              class="order-last w-full sm:order-none sm:mr-auto sm:flex sm:w-auto sm:items-center sm:before:px-2 sm:before:text-zinc-400 sm:before:content-['·'_/_'']"
+            >
               {/* Sous sm, les liens passent à la ligne (un espace les sépare, les points reviennent dès sm) ;
                    Renfort technique prend sa ligne pour que les deux liens légaux tiennent ensemble sur la suivante */}
               <ul class="flex flex-wrap gap-x-4 sm:gap-x-0">
-                {footerLinks.map(({ href, label }, i) => (
-                  <li class:list={['flex items-center', i === 0 && 'w-full sm:w-auto', i > 0 && "sm:before:content-['·'_/_''] sm:before:px-2 sm:before:text-zinc-400"]}>
-                    <a
-                      href={href}
-                      aria-current={currentPath.startsWith(href) ? 'page' : undefined}
-                      class="inline-flex min-h-11 items-center whitespace-nowrap hover:text-zinc-600 transition-colors"
-                    >
-                      {label}
-                    </a>
-                  </li>
-                ))}
+                {footerLinks.map(({ href, label }, i) => <li
+                  class:list={[
+                    'flex items-center',
+                    i === 0 && 'w-full sm:w-auto',
+                    i > 0 && "sm:before:px-2 sm:before:text-zinc-400 sm:before:content-['·'_/_'']",
+                  ]}
+                >
+                  <a
+                    href={href}
+                    aria-current={currentPath.startsWith(href) ? 'page' : undefined}
+                    class="inline-flex min-h-11 items-center whitespace-nowrap transition-colors hover:text-zinc-600"
+                  >
+                    {label}
+                  </a>
+                </li>)}
               </ul>
             </nav>
             <SocialLinks size={18} class="-mr-3" />
@@ -218,7 +264,6 @@ const ogImage = avatar
         </footer>
       </div>
     </div>
-
   </body>
 </html>
 

@@ -28,11 +28,21 @@ const days = ['lun', 'mar', 'mer', 'jeu', 'ven']
     <>
       {/* Une semaine, trois techniciens, les créneaux posés */}
       <rect x="24" y="20" width="432" height="136" rx="10" class="fill-white" />
-      <path class="text-zinc-200" d="M24 46h432M24 82.67h432M24 119.33h432M88 46v110M161.6 46v110M235.2 46v110M308.8 46v110M382.4 46v110" />
-      {days.map((day, i) => (
-        <text x={124.8 + i * 73.6} y="38" text-anchor="middle" class="fill-zinc-500 font-mono text-[12px]" stroke="none">{day}</text>
+      <path
+        class="text-zinc-200"
+        d="M24 46h432M24 82.67h432M24 119.33h432M88 46v110M161.6 46v110M235.2 46v110M308.8 46v110M382.4 46v110"
+      />
+      {days.map((day, i) => <text
+        x={124.8 + i * 73.6}
+        y="38"
+        text-anchor="middle"
+        class="fill-zinc-500 font-mono text-[12px]"
+        stroke="none"
+        >{day}</text
+      >)}
+      {[64.3, 101, 137.7].map(cy => (
+        <circle cx="56" cy={cy} r="9" />
       ))}
-      {[64.3, 101, 137.7].map((cy) => <circle cx="56" cy={cy} r="9" />)}
       <rect x="93" y="54" width="137" height="20" rx="4" class="fill-zinc-100" />
       <rect x="314" y="58" width="63" height="16" rx="4" class="fill-zinc-100" />
       <rect x="167" y="90" width="63" height="20" rx="4" class="fill-zinc-100" />
@@ -55,8 +65,22 @@ const days = ['lun', 'mar', 'mer', 'jeu', 'ven']
       <path class="text-zinc-400" d="M114 160c4-10 8-10 10-2s4 8 8-2 6-8 8 1 6 6 11-2" />
       <path d="M110 167h60" />
       <path class="text-zinc-200" d="M64 111h46M64 160h50" />
-      <text x="60" y="115" text-anchor="end" class="fill-zinc-500 font-mono text-[12px]" stroke="none">photo</text>
-      <text x="60" y="164" text-anchor="end" class="fill-zinc-500 font-mono text-[12px]" stroke="none">signature</text>
+      <text
+        x="60"
+        y="115"
+        text-anchor="end"
+        class="fill-zinc-500 font-mono text-[12px]"
+        stroke="none"
+        >photo</text
+      >
+      <text
+        x="60"
+        y="164"
+        text-anchor="end"
+        class="fill-zinc-500 font-mono text-[12px]"
+        stroke="none"
+        >signature</text
+      >
     </>
   )}
 
@@ -71,8 +95,22 @@ const days = ['lun', 'mar', 'mer', 'jeu', 'ven']
       <path d="M176 58h36M176 68h52M176 78h44" />
       <rect x="176" y="86" width="44" height="14" rx="3" class="fill-zinc-100" />
       <path class="text-zinc-400" d="M108 92h44m-6-6 6 6-6 6" />
-      <text x="64" y="160" text-anchor="middle" class="fill-zinc-500 font-mono text-[12px]" stroke="none">terrain</text>
-      <text x="212" y="146" text-anchor="middle" class="fill-zinc-500 font-mono text-[12px]" stroke="none">bureau</text>
+      <text
+        x="64"
+        y="160"
+        text-anchor="middle"
+        class="fill-zinc-500 font-mono text-[12px]"
+        stroke="none"
+        >terrain</text
+      >
+      <text
+        x="212"
+        y="146"
+        text-anchor="middle"
+        class="fill-zinc-500 font-mono text-[12px]"
+        stroke="none"
+        >bureau</text
+      >
     </>
   )}
 
@@ -81,7 +119,14 @@ const days = ['lun', 'mar', 'mer', 'jeu', 'ven']
       {/* Les logiciels déjà en place, reliés entre eux plutôt que remplacés */}
       <path class="text-zinc-200" d="M196 88H144M284 88h52M240 70V48M240 106v22" />
       <rect x="196" y="70" width="88" height="36" rx="8" class="fill-white text-zinc-400" />
-      <text x="240" y="92" text-anchor="middle" class="fill-zinc-900 font-mono text-[12px]" stroke="none">votre outil</text>
+      <text
+        x="240"
+        y="92"
+        text-anchor="middle"
+        class="fill-zinc-900 font-mono text-[12px]"
+        stroke="none"
+        >votre outil</text
+      >
       {[
         { x: 24, y: 70, w: 120, label: 'comptabilité' },
         { x: 336, y: 70, w: 120, label: 'devis, factures' },
@@ -90,7 +135,14 @@ const days = ['lun', 'mar', 'mer', 'jeu', 'ven']
       ].map(({ x, y, w, label }) => (
         <>
           <rect x={x} y={y} width={w} height="36" rx="8" class="fill-white" />
-          <text x={x + w / 2} y={y + 22} text-anchor="middle" class="fill-zinc-500 font-mono text-[12px]" stroke="none">{label}</text>
+          <text
+            x={x + w / 2}
+            y={y + 22}
+            text-anchor="middle"
+            class="fill-zinc-500 font-mono text-[12px]"
+            stroke="none"
+            >{label}</text
+          >
         </>
       ))}
     </>

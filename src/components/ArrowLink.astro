@@ -20,7 +20,18 @@ const { href, external = false, class: className } = Astro.props
   ]}
 >
   <slot />
-  <svg viewBox="0 0 16 16" aria-hidden="true" class="size-4 shrink-0 transition-transform duration-300 ease-out group-hover/arrow:translate-x-0.5 motion-reduce:transition-none">
-    <path d="M3.5 8h9M8.75 4.25 12.5 8l-3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <svg
+    viewBox="0 0 16 16"
+    aria-hidden="true"
+    class="size-4 shrink-0 transition-transform duration-300 ease-out group-hover/arrow:translate-x-0.5 motion-reduce:transition-none"
+  >
+    <path
+      d="M3.5 8h9M8.75 4.25 12.5 8l-3.75 3.75"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
   </svg>
 </a>

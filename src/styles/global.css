@@ -3,7 +3,7 @@
 @import '@fontsource/dm-mono/400.css';
 @import '@fontsource/dm-mono/500.css';
 
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   --font-sans: 'DM Sans Variable', system-ui, sans-serif;
@@ -48,18 +48,30 @@
 }
 
 @keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes sweep-in {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0 0 0 0); }
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 @keyframes draw-rule {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 .set-in {
@@ -98,8 +110,12 @@
    bureau). pathLength="1" sur chaque trait rend la longueur indépendante de la forme.
    En mouvement réduit, aucun tracé : le dessin est là d'emblée. */
 @keyframes trace {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -126,8 +142,12 @@
   background: var(--color-zinc-100);
   transform-origin: left;
 }
-.rules > li::before { top: 0; }
-.rules > li:last-child::after { bottom: 0; }
+.rules > li::before {
+  top: 0;
+}
+.rules > li:last-child::after {
+  bottom: 0;
+}
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -144,13 +164,21 @@
    quand on l'atteint, la dérivation de l'Étude se dessine avec sa carte.
    Sans scroll-driven animations ou en mouvement réduit, tout est visible et fixe. */
 @keyframes draw-rail {
-  from { transform: scaleY(0); }
-  to { transform: scaleY(1); }
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
 }
 
 @keyframes draw-branch {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0 0 0 0); }
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 @supports (animation-timeline: view()) {
@@ -189,8 +217,12 @@
   @view-transition {
     navigation: auto;
   }
-  .site-header { view-transition-name: site-header; }
-  .nav-marker { view-transition-name: nav-marker; }
+  .site-header {
+    view-transition-name: site-header;
+  }
+  .nav-marker {
+    view-transition-name: nav-marker;
+  }
   ::view-transition-group(*) {
     animation-duration: 200ms;
     animation-timing-function: ease-out;

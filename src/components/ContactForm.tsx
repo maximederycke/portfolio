@@ -30,7 +30,12 @@ type FormData = {
 type Field = keyof FormData
 
 const initial: FormData = {
-  problem: '', format: '', name: '', email: '', phone: '', company: '',
+  problem: '',
+  format: '',
+  name: '',
+  email: '',
+  phone: '',
+  company: '',
 }
 
 // Ordre d'affichage : le focus va sur la première erreur dans cet ordre
@@ -43,7 +48,8 @@ function validate(d: FormData): Partial<Record<Field, string>> {
   if (!d.name.trim()) errors.name = 'Indiquez votre nom.'
   if (!d.email.trim()) errors.email = 'Indiquez votre adresse e-mail.'
   else if (!isValidEmail(d.email)) {
-    errors.email = 'Adresse e-mail invalide : il manque un « @ » ou un nom de domaine (exemple : jean@exemple.com).'
+    errors.email =
+      'Adresse e-mail invalide : il manque un « @ » ou un nom de domaine (exemple : jean@exemple.com).'
   }
   if (d.format === 'appel' && !d.phone.trim()) {
     errors.phone = 'Indiquez un numéro pour que je puisse vous appeler.'
@@ -79,9 +85,10 @@ export default function ContactForm() {
     const first = FIELD_ORDER.find(f => found[f])
     if (first) {
       // Le focus sur le premier champ en erreur fait lire son libellé et son message
-      const target = first === 'format'
-        ? document.querySelector<HTMLInputElement>(`input[name="${id('format')}"]`)
-        : document.getElementById(id(first))
+      const target =
+        first === 'format'
+          ? document.querySelector<HTMLInputElement>(`input[name="${id('format')}"]`)
+          : document.getElementById(id(first))
       target?.focus()
       return
     }
@@ -117,14 +124,27 @@ export default function ContactForm() {
   const telRequired = data.format === 'appel'
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="max-w-xl">
+    <form noValidate onSubmit={e => void handleSubmit(e)} className="max-w-xl">
       {/* Honeypot — invisible pour les humains, les bots le remplissent */}
       <div style={{ position: 'absolute', left: '-9999px', opacity: 0 }} aria-hidden="true">
-        <input type="text" name="website" value={hp} onChange={e => setHp(e.target.value)} tabIndex={-1} autoComplete="off" />
+        <input
+          type="text"
+          name="website"
+          value={hp}
+          onChange={e => setHp(e.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+        />
       </div>
 
       <div className="flex flex-col gap-8">
-        <FieldBlock id={id('problem')} label="Qu'est-ce qui coince aujourd'hui ?" required error={errors.problem} errorId={errId('problem')}>
+        <FieldBlock
+          id={id('problem')}
+          label="Qu'est-ce qui coince aujourd'hui ?"
+          required
+          error={errors.problem}
+          errorId={errId('problem')}
+        >
           <textarea
             id={id('problem')}
             name="problem"
@@ -152,14 +172,34 @@ export default function ContactForm() {
             aria-describedby={errors.format ? errId('format') : undefined}
             className="grid gap-3 sm:grid-cols-2"
           >
-            <FormatOption name={id('format')} value="appel" label="Un appel" desc="Au téléphone, 30 min" checked={data.format === 'appel'} onChange={v => set('format', v)} />
-            <FormatOption name={id('format')} value="visite" label="Une visite" desc="Je viens sur place, 30 min" checked={data.format === 'visite'} onChange={v => set('format', v)} />
+            <FormatOption
+              name={id('format')}
+              value="appel"
+              label="Un appel"
+              desc="Au téléphone, 30 min"
+              checked={data.format === 'appel'}
+              onChange={v => set('format', v)}
+            />
+            <FormatOption
+              name={id('format')}
+              value="visite"
+              label="Une visite"
+              desc="Je viens sur place, 30 min"
+              checked={data.format === 'visite'}
+              onChange={v => set('format', v)}
+            />
           </div>
           <ErrorText id={errId('format')} message={errors.format} />
         </div>
 
         <div className="flex flex-col gap-4">
-          <FieldBlock id={id('name')} label="Nom" required error={errors.name} errorId={errId('name')}>
+          <FieldBlock
+            id={id('name')}
+            label="Nom"
+            required
+            error={errors.name}
+            errorId={errId('name')}
+          >
             <input
               id={id('name')}
               name="name"
@@ -175,7 +215,13 @@ export default function ContactForm() {
               className={inputClass(!!errors.name)}
             />
           </FieldBlock>
-          <FieldBlock id={id('email')} label="E-mail" required error={errors.email} errorId={errId('email')}>
+          <FieldBlock
+            id={id('email')}
+            label="E-mail"
+            required
+            error={errors.email}
+            errorId={errId('email')}
+          >
             <input
               id={id('email')}
               name="email"
@@ -237,7 +283,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="min-h-11 px-5 py-3 bg-zinc-900 text-white text-sm font-medium rounded-lg hover:bg-zinc-700 active:translate-y-px transition disabled:opacity-40 disabled:cursor-not-allowed"
+          className="min-h-11 rounded-lg bg-zinc-900 px-5 py-3 text-sm font-medium text-white transition hover:bg-zinc-700 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-40"
         >
           {submitting ? 'Envoi en cours…' : 'Envoyer ma demande'}
         </button>
@@ -263,15 +309,24 @@ const inputClass = (invalid: boolean, extra = 'py-2.5') =>
 // ─── Choix appel / visite ────────────────────────────────────────────────────
 
 function FormatOption({
-  name, value, label, desc, checked, onChange,
+  name,
+  value,
+  label,
+  desc,
+  checked,
+  onChange,
 }: {
-  name: string; value: Format; label: string; desc: string; checked: boolean
+  name: string
+  value: Format
+  label: string
+  desc: string
+  checked: boolean
   onChange: (v: Format) => void
 }) {
   // Vrais boutons radio : flèches, espace et lecteurs d'écran fonctionnent sans code
   return (
     <label
-      className={`flex min-h-11 cursor-pointer items-start gap-3 px-4 py-3.5 rounded-xl border transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-zinc-900 ${
+      className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border px-4 py-3.5 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-zinc-900 ${
         checked ? 'border-teal-500 bg-teal-50/50' : 'border-zinc-200 hover:border-zinc-300'
       }`}
     >
@@ -284,7 +339,11 @@ function FormatOption({
         className="sr-only"
       />
       <span className="flex-auto">
-        <span className={`block text-sm font-medium ${checked ? 'text-zinc-900' : 'text-zinc-700'}`}>{label}</span>
+        <span
+          className={`block text-sm font-medium ${checked ? 'text-zinc-900' : 'text-zinc-700'}`}
+        >
+          {label}
+        </span>
         <span className="mt-0.5 block text-xs text-zinc-500">{desc}</span>
       </span>
       {/* Repère non colorimétrique : le rond plein indique le choix */}
@@ -303,9 +362,19 @@ function FormatOption({
 // ─── Champ et erreur ─────────────────────────────────────────────────────────
 
 function FieldBlock({
-  id, label, required, error, errorId, children,
+  id,
+  label,
+  required,
+  error,
+  errorId,
+  children,
 }: {
-  id: string; label: string; required?: boolean; error?: string; errorId?: string; children: ReactNode
+  id: string
+  label: string
+  required?: boolean
+  error?: string
+  errorId?: string
+  children: ReactNode
 }) {
   return (
     <div>
@@ -321,7 +390,11 @@ function FieldBlock({
 
 function ErrorText({ id, message }: { id: string; message?: string }) {
   if (!message) return null
-  return <p id={id} className="text-xs text-red-700 mt-1.5">{message}</p>
+  return (
+    <p id={id} className="mt-1.5 text-xs text-red-700">
+      {message}
+    </p>
+  )
 }
 
 // ─── Erreur d'envoi ──────────────────────────────────────────────────────────
@@ -334,11 +407,11 @@ const errorCopy: Record<SendError, string> = {
 
 function SendErrorMessage({ kind }: { kind: SendError }) {
   return (
-    <p role="alert" className="text-sm text-red-700 mt-4">
+    <p role="alert" className="mt-4 text-sm text-red-700">
       {errorCopy[kind]} Vous pouvez aussi m'écrire directement à{' '}
       <a
         href={`mailto:${CONTACT_EMAIL}`}
-        className="underline underline-offset-2 hover:text-red-800 transition-colors"
+        className="underline underline-offset-2 transition-colors hover:text-red-800"
       >
         {CONTACT_EMAIL}
       </a>
@@ -356,9 +429,15 @@ function Success() {
 
   return (
     <div className="max-w-xl">
-      <p className="text-xs font-mono text-teal-700 mb-4">Demande envoyée</p>
-      <h2 ref={titleRef} tabIndex={-1} className="text-2xl font-semibold text-zinc-900 mb-3 focus:outline-none">Merci !</h2>
-      <p className="text-zinc-500 leading-relaxed">
+      <p className="mb-4 font-mono text-xs text-teal-700">Demande envoyée</p>
+      <h2
+        ref={titleRef}
+        tabIndex={-1}
+        className="mb-3 text-2xl font-semibold text-zinc-900 focus:outline-none"
+      >
+        Merci !
+      </h2>
+      <p className="leading-relaxed text-zinc-500">
         J'ai bien reçu votre demande. Je vous rappelle sous 48 h ouvrées pour fixer le rendez-vous.
       </p>
     </div>

@@ -1,7 +1,6 @@
 {
   "name": "portfolio-api",
   "version": "1.0.0",
-  "packageManager": "pnpm@11.10.0",
   "scripts": {
     "build": "esbuild contact.ts --bundle --platform=node --target=node22 --format=esm --outfile=dist/contact.js",
     "check": "tsc --noEmit",
@@ -11,5 +10,6 @@
     "@types/node": "^25.6.0",
     "esbuild": "^0.28.2",
     "typescript": "^7.0.2"
-  }
+  },
+  "packageManager": "pnpm@11.10.0"
 }

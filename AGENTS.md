@@ -49,13 +49,16 @@ PRODUCT.md            # publics, positionnement, principes
 | racine | `pnpm build` | build statique dans `dist/` |
 | racine | `pnpm preview` | sert le build |
 | racine | `pnpm check` | vérification des types (`astro check`) |
+| racine | `pnpm format` | formate le site et l'API (oxfmt) |
+| racine | `pnpm format:check` | vérifie le formatage, sans écrire |
+| racine | `pnpm lint` | lint du site et de l'API, avec typage (oxlint) |
 | `api/` | `pnpm dev` | API locale sur http://localhost:8080/api/contact (lit `api/.env`) |
 | `api/` | `pnpm build` | bundle `dist/contact.js` |
 | `api/` | `pnpm check` | `tsc --noEmit` |
 
 Pour pointer le site local vers l'API locale : `PUBLIC_API_URL=http://localhost:8080/api/contact pnpm dev`.
 
-Déploiement : aucun script local. GitHub Actions déploie à chaque push sur `main`, après le workflow Check (types et build du site et de l'API), qui tourne aussi sur chaque PR. Ne jamais déployer à la main.
+Déploiement : aucun script local. GitHub Actions déploie à chaque push sur `main`, après le workflow Check (formatage, lint, types et build du site et de l'API), qui tourne aussi sur chaque PR. Ne jamais déployer à la main.
 
 Branches : le travail arrive dans `develop`, jamais directement dans `main`. Une branche de ticket part de `develop` et sa PR vise `develop` (`gh pr create --base develop`). Mettre en ligne, c'est fusionner une PR `develop` → `main`, décidée par Maxime.
 
@@ -69,7 +72,8 @@ Branches : le travail arrive dans `develop`, jamais directement dans `main`. Une
 
 ## Conventions de code
 
-- TypeScript strict, sans point-virgule, guillemets simples, indentation de 2 espaces, virgule finale en multiligne.
+- TypeScript strict. oxfmt applique le style (`.oxfmtrc.json`) : sans point-virgule, guillemets simples, indentation de 2 espaces, virgule finale en multiligne, 100 colonnes, classes Tailwind triées. Lancer `pnpm format` puis `pnpm lint` avant de pousser : la CI refuse un fichier mal formaté ou une erreur de lint.
+- Le formatage des `.astro` suit les règles d'espacement HTML (`compressHTML: "html"`) : un espace ajouté ou retiré dans un élément en ligne se voit à l'écran.
 - Commentaires en français, courts, qui expliquent le pourquoi. En TS, les sections sont séparées par `// ─── Titre ───`.
 - Dans le balisage `.astro`, commentaires en `{/* … */}`, jamais en `<!-- … -->` : ces derniers partent dans le HTML publié. Pas de commentaire qui répète ce que les classes disent déjà.
 - Classes Tailwind en ligne, `class:list` pour les classes conditionnelles. Pas de CSS hors de `global.css`.
